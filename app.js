@@ -91,7 +91,10 @@
 
     const heroCallBtn = document.getElementById("hero-call-btn");
     if (heroCallBtn) heroCallBtn.href = telUrl;
-    setText("hero-call-text", (c.heroCallText || "חיוג מהיר") + (c.phoneDisplay ? " • " + c.phoneDisplay : ""));
+    setText("hero-call-text", c.heroCallText || "חיוג מהיר");
+    setText("hero-call-phone", c.phoneDisplay || "");
+    const heroCallSep = document.getElementById("hero-call-sep");
+    if (heroCallSep) heroCallSep.style.display = c.phoneDisplay ? "" : "none";
 
     // Highlights
     const highlightsList = document.getElementById("hero-highlights");
